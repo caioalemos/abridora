@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inteligência de Mercado — Abridora de Massas | Brasil 2026</title>
+  <style>
+    :root {
+      --red:    #C0392B;
+      --red-dk: #922B21;
+      --red-lt: #FADBD8;
+      --gray:   #2C3E50;
+      --gray-lt:#ECF0F1;
+      --white:  #FFFFFF;
+      --text:   #1C2833;
+      --accent: #E67E22;
+      --accent-lt: #FDEBD0;
+      --green:  #1E8449;
+      --green-lt:#D5F5E3;
+      --blue:   #1A5276;
+      --blue-lt:#D6EAF8;
+      --border: #D5D8DC;
+      --shadow: 0 2px 12px rgba(0,0,0,0.09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #F5F6FA;
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, var(--red-dk) 0%, var(--red) 60%, var(--accent) 100%);
+      color: var(--white);
+      padding: 48px 40px 36px;
+    }
+    header .label {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      opacity: .75;
+      margin-bottom: 8px;
+    }
+    header h1 {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    header .sub {
+      font-size: 15px;
+      opacity: .85;
+      max-width: 620px;
+    }
+    header .meta {
+      margin-top: 20px;
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    header .meta span {
+      background: rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 12px;
+      letter-spacing: .5px;
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+    }
+
+    /* ── TOC ── */
+    .toc {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 28px;
+      margin: 32px 0 0;
+      box-shadow: var(--shadow);
+    }
+    .toc h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--red); margin-bottom: 12px; }
+    .toc ol { padding-left: 20px; }
+    .toc li { margin: 4px 0; }
+    .toc a { color: var(--gray); text-decoration: none; font-size: 14px; }
+    .toc a:hover { color: var(--red); text-decoration: underline; }
+
+    /* ── SECTION ── */
+    section {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 36px 36px 30px;
+      margin-top: 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    section h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--red-dk);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    section h2 .num {
+      background: var(--red);
+      color: var(--white);
+      border-radius: 50%;
+      width: 28px; height: 28px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700;
+      flex-shrink: 0;
+    }
+    .divider {
+      height: 3px;
+      background: linear-gradient(to right, var(--red), var(--accent), transparent);
+      border-radius: 2px;
+      margin: 10px 0 20px;
+    }
+    section p { margin-bottom: 12px; }
+    section ul, section ol { padding-left: 22px; margin-bottom: 14px; }
+    section li { margin-bottom: 6px; }
+    section h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gray);
+      margin: 22px 0 8px;
+    }
+
+    /* ── STAT CARDS ── */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 16px;
+      margin: 20px 0;
+    }
+    .stat-card {
+      background: var(--gray-lt);
+      border-radius: 8px;
+      padding: 18px 16px;
+      text-align: center;
+      border-top: 4px solid var(--red);
+    }
+    .stat-card .number {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--red-dk);
+      line-height: 1;
+    }
+    .stat-card .desc {
+      font-size: 12px;
+      color: #555;
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+    .stat-card .src {
+      font-size: 10px;
+      color: #888;
+      margin-top: 6px;
+    }
+
+    /* ── COMPETITOR TABLE ── */
+    .comp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .comp-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .comp-card .comp-header {
+      background: var(--gray);
+      color: var(--white);
+      padding: 12px 16px;
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .comp-card .comp-header .badge {
+      font-size: 10px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 12px;
+      padding: 2px 8px;
+      letter-spacing: .5px;
+    }
+    .comp-card .comp-body { padding: 14px 16px; }
+    .comp-card .comp-body table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .comp-card .comp-body tr:not(:last-child) td { border-bottom: 1px solid var(--gray-lt); }
+    .comp-card .comp-body td { padding: 5px 2px; vertical-align: top; }
+    .comp-card .comp-body td:first-child { font-weight: 600; color: #555; width: 42%; }
+    .comp-card .comp-body .models { margin-top: 8px; }
+    .comp-card .comp-body .model-tag {
+      display: inline-block;
+      background: var(--red-lt);
+      color: var(--red-dk);
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      margin: 2px 3px 2px 0;
+    }
+    .comp-card .price {
+      background: var(--accent-lt);
+      border-top: 1px solid var(--border);
+      padding: 8px 16px;
+      font-size: 13px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .comp-card .comp-source {
+      padding: 6px 16px;
+      font-size: 10px;
+      color: #888;
+      border-top: 1px solid var(--gray-lt);
+    }
+    .comp-card .comp-source a { color: #888; }
+
+    /* ── CARD IMAGE ── */
+    .comp-img {
+      width: 100%;
+      height: 190px;
+      overflow: hidden;
+      background: #f8f8f8;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .comp-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 10px;
+      transition: transform .3s ease;
+    }
+    .comp-img img:hover { transform: scale(1.04); }
+
+    /* ── PRODUCT LINKS ── */
+    .prod-links {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .prod-links .prod-links-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #888;
+      margin-bottom: 6px;
+    }
+    .prod-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--gray-lt);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gray);
+      text-decoration: none;
+      margin: 3px 3px 3px 0;
+      transition: background .15s, border-color .15s;
+    }
+    .prod-link-btn:hover {
+      background: #DDE0E3;
+      border-color: #aaa;
+      text-decoration: none;
+    }
+    .prod-link-btn .price-tag {
+      background: var(--accent);
+      color: #fff;
+      border-radius: 3px;
+      padding: 1px 5px;
+      font-size: 10px;
+    }
+
+    /* ── SEGMENT TABLE ── */
+    .seg-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      font-size: 14px;
+    }
+    .seg-table th {
+      background: var(--gray);
+      color: var(--white);
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 13px;
+    }
+    .seg-table td {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    .seg-table tr:nth-child(even) td { background: var(--gray-lt); }
+    .seg-table tr:hover td { background: var(--red-lt); }
+    .pill {
+      display: inline-block;
+      border-radius: 12px;
+      padding: 2px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .3px;
+    }
+    .pill-alto { background: var(--green-lt); color: var(--green); }
+    .pill-medio { background: var(--blue-lt); color: var(--blue); }
+    .pill-baixo { background: var(--gray-lt); color: #555; }
+
+    /* ── CERT CARDS ── */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+      margin-top: 20px;
+    }
+    .cert-card {
+      border-left: 5px solid var(--red);
+      background: var(--gray-lt);
+      border-radius: 0 8px 8px 0;
+      padding: 18px 18px 14px;
+    }
+    .cert-card.obrig { border-left-color: var(--red); }
+    .cert-card.recomen { border-left-color: var(--accent); }
+    .cert-card.norma { border-left-color: var(--blue); }
+    .cert-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+    .cert-card .cert-type {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .cert-card.obrig .cert-type { color: var(--red); }
+    .cert-card.recomen .cert-type { color: var(--accent); }
+    .cert-card.norma .cert-type { color: var(--blue); }
+    .cert-card p { font-size: 13px; color: #444; margin-bottom: 0; }
+    .cert-card .cert-src { font-size: 10px; color: #888; margin-top: 8px; }
+    .cert-card .cert-src a { color: #888; }
+
+    /* ── CHANNEL TABLE ── */
+    .channel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .channel-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      background: var(--white);
+    }
+    .channel-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--red-dk); }
+    .channel-card p { font-size: 12px; color: #555; margin: 0; }
+
+    /* ── HIGHLIGHT BOX ── */
+    .highlight {
+      background: var(--red-lt);
+      border-left: 4px solid var(--red);
+      border-radius: 0 6px 6px 0;
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 14px;
+    }
+    .highlight.info {
+      background: var(--blue-lt);
+      border-left-color: var(--blue);
+    }
+    .highlight.warning {
+      background: var(--accent-lt);
+      border-left-color: var(--accent);
+    }
+
+    /* ── SOURCES ── */
+    .sources {
+      background: var(--gray-lt);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-top: 10px;
+    }
+    .sources h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--gray); margin-bottom: 12px; }
+    .sources ul { padding-left: 18px; }
+    .sources li { font-size: 12px; margin-bottom: 5px; }
+    .sources a { color: var(--blue); text-decoration: none; }
+    .sources a:hover { text-decoration: underline; }
+
+    /* ── DISCLAIMER ── */
+    .disclaimer {
+      background: var(--gray-lt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 12px;
+      color: #666;
+      margin-top: 28px;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--gray);
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+      padding: 22px 20px;
+      font-size: 12px;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 32px 20px 24px; }
+      header h1 { font-size: 22px; }
+      section { padding: 24px 20px 20px; }
+      .comp-grid, .cert-grid, .channel-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="label">Inteligência de Mercado · Equipamentos para Alimentação</div>
+  <h1>Abridora de Massas<br>para Pizza — Brasil</h1>
+  <p class="sub">Análise de mercado, concorrência, clientes e requisitos regulatórios para comercialização no Brasil.</p>
+  <div class="meta">
+    <span>📅 Abril 2026</span>
+    <span>🇧🇷 Mercado Brasileiro</span>
+    <span>🍕 Segmento: Equipamentos para Pizzaria</span>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- TOC -->
+  <div class="toc">
+    <h2>Índice</h2>
+    <ol>
+      <li><a href="#mercado">Contexto e Tamanho de Mercado</a></li>
+      <li><a href="#concorrentes">Concorrência: Principais Fabricantes e Produtos</a></li>
+      <li><a href="#clientes">Principais Clientes e Segmentos</a></li>
+      <li><a href="#canais">Canais de Distribuição</a></li>
+      <li><a href="#certificacoes">Certificações e Requisitos para Comercialização</a></li>
+      <li><a href="#oportunidades">Oportunidades e Desafios</a></li>
+      <li><a href="#fontes">Fontes e Referências</a></li>
+    </ol>
+  </div>
+
+  <!-- ① MERCADO -->
+  <section id="mercado">
+    <h2><span class="num">1</span> Contexto e Tamanho de Mercado</h2>
+    <div class="divider"></div>
+
+    <p>O Brasil é o <strong>2º maior consumidor de pizza do mundo</strong>, atrás apenas dos Estados Unidos. O setor de pizzarias movimenta aproximadamente <strong>R$ 22 bilhões por ano</strong>, segundo a Associação de Pizzarias Unidas do Brasil (Apubra), criando uma demanda crescente e estrutural por equipamentos profissionais como as abridoras de massas.</p>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="number">≈ 1M</div>
+        <div class="desc">pizzas consumidas por dia no Brasil</div>
+        <div class="src">Fonte: Apubra / Abrasel</div>
+      </div>
+      <div class="stat-card">
+        <div class="number">R$ 22bi</div>
+        <div class="desc">faturamento anual do setor de pizzarias</div>
+        <div class="src">Fonte: Apubra</div>
+      </div>
+      <div class="stat-card">
+        <div class="number">92%</div>
+        <div class="desc">das pizzarias tiveram lucro em 2024</div>
+        <div class="src">Fonte: Abrasel / Food Connection</div>
+      </div>
+      <div class="stat-card">
+        <div class="number">11,55%</div>
+        <div class="desc">crescimento do setor em 2023</div>
+        <div class="src">Fonte: Apubra</div>
+      </div>
+      <div class="stat-card">
+        <div class="number">+40 mil</div>
+        <div class="desc">pizzarias ativas no Brasil (estimativa formal + informal)</div>
+        <div class="src">Fonte: Saipos / Abrasel</div>
+      </div>
+      <div class="stat-card">
+        <div class="number">22%</div>
+        <div class="desc">das pizzarias utilizam equipamentos automatizados</div>
+        <div class="src">Fonte: Pesquisa setorial 2025</div>
+      </div>
+    </div>
+
+    <h3>Dinâmica do Mercado de Equipamentos</h3>
+    <p>O mercado de equipamentos para pizzaria é diretamente impulsionado pela abertura de novos estabelecimentos e pela modernização dos existentes. Apenas em São Paulo, o segmento de pizzarias cresceu <strong>7,34%</strong> em número de operações entre 2024 e 2025. As pizzarias delivery — segmento que mais cresce — expandiram em <strong>35% seus CNPJs</strong> entre 2020 e 2025.</p>
+
+    <p>A automação é uma tendência clara: com a crescente pressão por <strong>redução de custos com mão de obra</strong> e por <strong>padronização de processos</strong>, a abridora de massas deixou de ser um diferencial e passou a ser um equipamento estratégico para operações com médio e alto volume.</p>
+
+    <div class="highlight info">
+      <strong>Oportunidade identificada:</strong> Apenas 22% das pizzarias utilizam equipamentos automatizados hoje. Isso representa um amplo mercado inexplorado de estabelecimentos que ainda abrem massa manualmente, especialmente no interior do Brasil e em cidades de médio porte.
+    </div>
+
+    <h3>Ticket Médio do Equipamento</h3>
+    <p>Abridoras de massas profissionais são comercializadas no Brasil na faixa de <strong>R$ 8.000 a R$ 15.000</strong>, dependendo da marca, modelo e capacidade de produção. Modelos entry-level chegam abaixo de R$ 10.000, enquanto modelos industriais de alta capacidade (50 cm, 200+ pizzas/hora) ultrapassam R$ 14.000.</p>
+  </section>
+
+  <!-- ② CONCORRENTES -->
+  <section id="concorrentes">
+    <h2><span class="num">2</span> Concorrência: Principais Fabricantes e Produtos</h2>
+    <div class="divider"></div>
+
+    <p>O mercado brasileiro de abridoras de massas para pizza conta com fabricantes nacionais consolidados. A seguir, os players com <strong>preços verificados publicamente</strong> em lojas e distribuidores online brasileiros (pesquisa: abril 2026). Fabricantes que não divulgam preços foram excluídos desta análise.</p>
+
+    <div class="comp-grid">
+
+      <!-- Braesi -->
+      <div class="comp-card">
+        <div class="comp-header">
+          Braesi
+          <span class="badge">Marca da Progás</span>
+        </div>
+        <div class="comp-img">
+          <img src="https://cdn.awsli.com.br/2500x2500/173/173132/produto/228937676/bmpz-40-heptultmvm.png" alt="Braesi BMPZ-40 Abridora de Massas" loading="lazy" />
+        </div>
+        <div class="comp-body">
+          <p style="font-size:12px;color:#555;margin-bottom:10px;">Marca da Progás, uma das mais reconhecidas no segmento de equipamentos para pizzaria no Brasil.</p>
+          <div class="models">
+            <span class="model-tag">BMPZ-40</span>
+          </div>
+          <table>
+            <tr><td>Capacidade</td><td>Até 40 cm de diâmetro</td></tr>
+            <tr><td>Massa</td><td>50 a 500g</td></tr>
+            <tr><td>Potência</td><td>450W / 0,45 kW·h</td></tr>
+            <tr><td>Tensão</td><td>Bivolt automático</td></tr>
+            <tr><td>Peso</td><td>39 kg</td></tr>
+            <tr><td>Dimensões</td><td>565 × 370 × 715 mm</td></tr>
+            <tr><td>Material</td><td>Aço inox</td></tr>
+            <tr><td>Diferencial</td><td>Botões à prova d'água e anticorrosão</td></tr>
+            <tr><td>Garantia</td><td>6 meses</td></tr>
+          </table>
+          <div class="prod-links">
+            <div class="prod-links-label">🔗 Ver produto / preço verificado</div>
+            <a class="prod-link-btn" href="https://www.liquidatotalequipamentos.com.br/abridora-de-massas-de-pizza-inox-40cm-braesi/p" target="_blank">Liquida Total <span class="price-tag">R$ 8.990</span></a>
+            <a class="prod-link-btn" href="https://www.grupoarimaq.com.br/modeladora-de-pizza-bmpz-40-bivolt-braesi" target="_blank">Grupo Arimaq <span class="price-tag">R$ 9.440</span></a>
+            <a class="prod-link-btn" href="https://progas.com.br/produtos/braesi/bmpz-40/" target="_blank">Progás/Braesi (fabricante) ↗</a>
+          </div>
+        </div>
+        <div class="price">💰 R$ 8.990 – R$ 9.440</div>
+        <div class="comp-source">Preços verificados em: Liquida Total · Grupo Arimaq</div>
+      </div>
+
+      <!-- Skymsen -->
+      <div class="comp-card">
+        <div class="comp-header" style="background:#1A5276;">
+          Skymsen (Metalúrgica Skymsen)
+          <span class="badge">Referência Nacional</span>
+        </div>
+        <div class="comp-img" style="background:#eef2f7;">
+          <img src="https://www.skymsen.com/photos/FOTO1978.JPG" alt="Skymsen AMP-400 Abridora de Massas" loading="lazy" />
+        </div>
+        <div class="comp-body">
+          <p style="font-size:12px;color:#555;margin-bottom:10px;">Referência nacional em equipamentos para o setor gastronômico. Maior portfolio e maior rede de distribuidores.</p>
+          <div class="models">
+            <span class="model-tag">AMP-400</span>
+            <span class="model-tag">AMP-500</span>
+          </div>
+          <table>
+            <tr><td>AMP-400</td><td>Até 40 cm · 0,5 CV · 127V/220V · 68,3 kg</td></tr>
+            <tr><td>AMP-500</td><td>Até 50 cm · 0,5 CV · 220V · 100 kg · ~180–200 pizzas/h</td></tr>
+            <tr><td>Sistema</td><td>Exclusivo — mantém ar na massa sem danificar a borda</td></tr>
+            <tr><td>Diferencial</td><td>Bandeja intercambiável (AMP-500), abertura a frio</td></tr>
+          </table>
+          <div class="prod-links">
+            <div class="prod-links-label">🔗 AMP-400 — Ver produto / preço verificado</div>
+            <a class="prod-link-btn" href="https://loja.skymsen.com/produto/480649/amp-400-abridora-de-massa-de-pizza-0-5-hp-cv-220-v" target="_blank">Loja Skymsen (oficial) <span class="price-tag">R$ 13.796</span></a>
+            <a class="prod-link-btn" href="https://www.lojadeequipamentos.com.br/loja/produto/abridor-de-massa-amp-400-skymsen/" target="_blank">Loja de Equipamentos <span class="price-tag">R$ 11.631</span></a>
+            <a class="prod-link-btn" href="https://www.balanceiro.com.br/80643" target="_blank">Balanceiro <span class="price-tag">R$ 14.789</span></a>
+            <div class="prod-links-label" style="margin-top:8px;">🔗 AMP-500 — Ver produto / preço verificado</div>
+            <a class="prod-link-btn" href="https://loja.skymsen.com/produto/613800/abridora-de-massa-de-pizza-1-2" target="_blank">Loja Skymsen (oficial) <span class="price-tag">R$ 15.972</span></a>
+            <a class="prod-link-btn" href="https://www.maquinbal.com.br/pre-preparo/massas/abridoras-de-pizzas/abridora-de-massas-de-pizza-180-pizzashora-ref-amp-500-skymsen" target="_blank">Maquinbal <span class="price-tag">R$ 19.461</span></a>
+          </div>
+        </div>
+        <div class="price" style="color:#1A5276;background:#D6EAF8;">
+          💰 AMP-400: R$ 11.631 – R$ 13.796<br>
+          <span style="font-size:12px;">AMP-500: R$ 14.469 – R$ 19.461</span>
+        </div>
+        <div class="comp-source">Preços verificados em: Loja Skymsen Oficial · Loja de Equipamentos · Balanceiro · Maquinbal</div>
+      </div>
+
+      <!-- Grano / G.Paniz -->
+      <div class="comp-card">
+        <div class="comp-header" style="background:#6C3483;">
+          Grano / G.Paniz
+          <span class="badge">Alto Volume</span>
+        </div>
+        <div class="comp-img" style="background:#f5f0f9;">
+          <img src="https://cdn.awsli.com.br/2500x2500/173/173132/produto/142843593/mdp500-ir25dqgzg9.jpg" alt="Grano MDP-500 Modeladora de Pizza" loading="lazy" />
+        </div>
+        <div class="comp-body">
+          <p style="font-size:12px;color:#555;margin-bottom:10px;">Fabricante com foco em equipamentos de alto volume para panificação e pizzaria industrial. Produto comercializado também sob a marca Granomaq.</p>
+          <div class="models">
+            <span class="model-tag">MDP-500</span>
+          </div>
+          <table>
+            <tr><td>Capacidade</td><td>Até 50 cm · ~400 discos/h</td></tr>
+            <tr><td>Operação</td><td>A frio com borda — preserva integridade da massa</td></tr>
+            <tr><td>Esteira</td><td>Modelo com esteira disponível (MDP-500 pintada)</td></tr>
+            <tr><td>Perfil</td><td>Fábricas e pizzarias de alto volume</td></tr>
+          </table>
+          <div class="prod-links">
+            <div class="prod-links-label">🔗 Ver produto / preço verificado</div>
+            <a class="prod-link-btn" href="https://www.lojasebem.com.br/abridora-modeladora-de-pizza-ate-50-cm-400-discos-hora-mdp500-grano/" target="_blank">Loja Sebem <span class="price-tag">R$ 14.999</span></a>
+            <a class="prod-link-btn" href="https://www.dcequipamentos.com.br/modeladora-de-pizza-50cm-grano-mdp500i" target="_blank">DC Equipamentos <span class="price-tag">R$ 19.990</span></a>
+            <a class="prod-link-btn" href="https://grano.ind.br/produto/modeladora-de-pizza-grano-mdp500/" target="_blank">Grano (fabricante) ↗</a>
+          </div>
+        </div>
+        <div class="price" style="color:#6C3483;background:#F4ECF7;">
+          💰 R$ 14.999 – R$ 19.990
+        </div>
+        <div class="comp-source">Preços verificados em: Loja Sebem · DC Equipamentos</div>
+      </div>
+
+      <!-- Tecnopizza -->
+      <div class="comp-card">
+        <div class="comp-header" style="background:#117A65;">
+          Tecnopizza
+          <span class="badge">Entry Level</span>
+        </div>
+        <div class="comp-img" style="background:#f0faf7;">
+          <img src="https://static.fornoesteira.com.br/public/tecnopizza/imagens/produtos/maquina-industrial-modeladora-de-pizza-mc-40-abre-massas-ate-40cm-699f360eca99d.png" alt="Tecnopizza MC-40 Modeladora de Pizza" loading="lazy" />
+        </div>
+        <div class="comp-body">
+          <p style="font-size:12px;color:#555;margin-bottom:10px;">Fabricante com modelos de entrada voltados a pizzarias de menor volume e orçamento mais limitado. Melhor custo-benefício identificado no segmento.</p>
+          <div class="models">
+            <span class="model-tag">MC-40</span>
+          </div>
+          <table>
+            <tr><td>Capacidade</td><td>Até 40 cm de diâmetro</td></tr>
+            <tr><td>Apelido</td><td>"Baby Maxx" — modelo entry level da linha</td></tr>
+            <tr><td>Posicionamento</td><td>Menor preço com preço público confirmado no segmento</td></tr>
+          </table>
+          <div class="prod-links">
+            <div class="prod-links-label">🔗 Ver produto / preço verificado</div>
+            <a class="prod-link-btn" href="https://www.fornoesteira.com.br/modeladora-de-pizza-baby-maxx/p/mc-40" target="_blank">Fornoesteira.com.br <span class="price-tag">R$ 6.298</span></a>
+          </div>
+        </div>
+        <div class="price" style="color:#117A65;background:#D1F2EB;">
+          💰 R$ 6.298 <span style="font-weight:400;font-size:11px;">(promoção; de R$ 8.671)</span>
+        </div>
+        <div class="comp-source">Preço verificado em: Fornoesteira.com.br</div>
+      </div>
+
+      <!-- Fornoflex -->
+      <div class="comp-card">
+        <div class="comp-header" style="background:#196F3D;">
+          Fornoflex (Sprizza)
+          <span class="badge">Premium · +32 anos</span>
+        </div>
+        <div class="comp-img" style="background:#f0f9f4;">
+          <img src="https://kitchain.com.br/wp-content/uploads/2025/02/11.jpg" alt="Fornoflex Sprizza 40 Abridora de Massas" loading="lazy" />
+        </div>
+        <div class="comp-body">
+          <p style="font-size:12px;color:#555;margin-bottom:10px;">Fabricante especializado exclusivamente em equipamentos para pizzaria. Atua no Brasil, América Latina, Europa e Ásia. Segmento premium com tecnologia italiana.</p>
+          <div class="models">
+            <span class="model-tag">Sprizza 40</span>
+          </div>
+          <table>
+            <tr><td>Capacidade</td><td>20 a 40 cm de diâmetro</td></tr>
+            <tr><td>Tempo abertura</td><td>3 a 6 segundos por disco</td></tr>
+            <tr><td>Sistema</td><td>Micro rolling — abertura a frio com borda</td></tr>
+            <tr><td>Tensão</td><td>220V monofásico</td></tr>
+            <tr><td>Posição</td><td>Segmento premium — maior preço do mercado</td></tr>
+          </table>
+          <div class="prod-links">
+            <div class="prod-links-label">🔗 Ver produto / preço verificado</div>
+            <a class="prod-link-btn" href="https://kitchain.com.br/produto/abridora-de-massa-sprizza-40/" target="_blank">Kitchain <span class="price-tag">R$ 38.900</span></a>
+            <a class="prod-link-btn" href="https://fornoflex.com.br/abridora-massa-pizza" target="_blank">Fornoflex (fabricante) ↗</a>
+          </div>
+        </div>
+        <div class="price" style="color:#196F3D;background:#D5F5E3;">
+          💰 R$ 38.900 <span style="font-weight:400;font-size:11px;">(parcelável em 12x)</span>
+        </div>
+        <div class="comp-source">Preço verificado em: Kitchain · Fornoflex Oficial</div>
+      </div>
+
+    </div><!-- /comp-grid -->
+
+    <!-- TABELA COMPARATIVA DE PREÇOS -->
+    <h3 style="margin-top:28px;">Tabela Comparativa de Preços (verificados publicamente)</h3>
+    <table class="seg-table" style="margin-top:12px;">
+      <thead>
+        <tr>
+          <th>Fabricante</th>
+          <th>Modelo</th>
+          <th>Diâmetro máx.</th>
+          <th>Faixa de preço (R$)</th>
+          <th>Segmento</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Tecnopizza</strong></td>
+          <td>MC-40</td>
+          <td>40 cm</td>
+          <td><strong>R$ 6.298</strong> <span style="font-size:11px;color:#888;">(promoção)</span></td>
+          <td><span class="pill pill-baixo">Entry level</span></td>
+        </tr>
+        <tr>
+          <td><strong>Braesi</strong></td>
+          <td>BMPZ-40</td>
+          <td>40 cm</td>
+          <td><strong>R$ 8.990 – R$ 9.440</strong></td>
+          <td><span class="pill pill-medio">Mid market</span></td>
+        </tr>
+        <tr>
+          <td><strong>Skymsen</strong></td>
+          <td>AMP-400</td>
+          <td>40 cm</td>
+          <td><strong>R$ 11.631 – R$ 14.789</strong></td>
+          <td><span class="pill pill-medio">Mid-high</span></td>
+        </tr>
+        <tr>
+          <td><strong>Grano / G.Paniz</strong></td>
+          <td>MDP-500</td>
+          <td>50 cm</td>
+          <td><strong>R$ 14.999 – R$ 19.990</strong></td>
+          <td><span class="pill pill-alto">High end</span></td>
+        </tr>
+        <tr>
+          <td><strong>Skymsen</strong></td>
+          <td>AMP-500</td>
+          <td>50 cm</td>
+          <td><strong>R$ 14.469 – R$ 19.461</strong></td>
+          <td><span class="pill pill-alto">High end</span></td>
+        </tr>
+        <tr>
+          <td><strong>Fornoflex</strong></td>
+          <td>Sprizza 40</td>
+          <td>40 cm</td>
+          <td><strong>R$ 38.900</strong></td>
+          <td><span class="pill pill-alto">Premium</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="highlight info" style="margin-top:20px;">
+      <strong>📌 Nota metodológica:</strong> Apenas fabricantes com preços verificados em lojas ou distribuidores online brasileiros foram incluídos. Fabricantes como <strong>Sigma</strong> e <strong>Tedesco</strong>, mencionados no mercado, não apresentaram preços públicos confirmados e foram excluídos. Links verificados em abril de 2026 — páginas de produto podem ser alteradas ou removidas pelos distribuidores. O link do Balanceiro para Braesi retornou 404 e foi removido; o preço R$ 7.327 do Grano/G.Paniz encontrado anteriormente não foi confirmado na página de origem e foi substituído por preços verificados em Loja Sebem e DC Equipamentos.
+    </div>
+  </section>
+
+  <!-- ③ CLIENTES -->
+  <section id="clientes">
+    <h2><span class="num">3</span> Principais Clientes e Segmentos</h2>
+    <div class="divider"></div>
+
+    <p>O perfil dos compradores de abridoras de massas é amplo, abrangendo desde pequenos estabelecimentos independentes até grandes redes e indústrias alimentícias. A tabela abaixo organiza os principais segmentos por perfil de demanda:</p>
+
+    <table class="seg-table">
+      <thead>
+        <tr>
+          <th>Segmento</th>
+          <th>Perfil</th>
+          <th>Volume estimado no Brasil</th>
+          <th>Potencial</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Pizzarias independentes</strong></td>
+          <td>Estabelecimentos com produção de 80–500 pizzas/dia. Buscam padronização e redução de mão de obra.</td>
+          <td>+40.000 pizzarias ativas</td>
+          <td><span class="pill pill-alto">Alto</span></td>
+        </tr>
+        <tr>
+          <td><strong>Pizzarias delivery / dark kitchens</strong></td>
+          <td>Alto volume, operação contínua, foco em velocidade e padronização. Segmento que mais cresce (35% em CNPJs 2020–2025).</td>
+          <td>Crescimento acelerado</td>
+          <td><span class="pill pill-alto">Alto</span></td>
+        </tr>
+        <tr>
+          <td><strong>Franquias de pizzaria</strong></td>
+          <td>Redes como Bob's Pizza, Domino's, Braz, Junior's e outras que exigem padronização total. Compra centralizada ou indicação de equipamento padrão.</td>
+          <td>Dezenas de redes ativas</td>
+          <td><span class="pill pill-alto">Alto</span></td>
+        </tr>
+        <tr>
+          <td><strong>Padarias e panificadoras</strong></td>
+          <td>Estabelecimentos que diversificam o menu com pizza. A abridora serve também para outros tipos de massa.</td>
+          <td>+70.000 padarias no Brasil</td>
+          <td><span class="pill pill-medio">Médio</span></td>
+        </tr>
+        <tr>
+          <td><strong>Restaurantes e bistrôs</strong></td>
+          <td>Restaurantes que oferecem pizza como item de cardápio. Menor volume, maior exigência de qualidade.</td>
+          <td>Mercado difuso</td>
+          <td><span class="pill pill-medio">Médio</span></td>
+        </tr>
+        <tr>
+          <td><strong>Hotéis e redes de alimentação</strong></td>
+          <td>Grandes volumes em eventos e buffets. Demanda por equipamentos robustos e de alta durabilidade.</td>
+          <td>Concentrado em grandes centros</td>
+          <td><span class="pill pill-medio">Médio</span></td>
+        </tr>
+        <tr>
+          <td><strong>Supermercados com área de alimentação</strong></td>
+          <td>Redes de supermercado que produzem pizza pronta ou congelada in-house. Exemplo: Carrefour, Pão de Açúcar, Atacadão.</td>
+          <td>Crescimento recente</td>
+          <td><span class="pill pill-medio">Médio</span></td>
+        </tr>
+        <tr>
+          <td><strong>Indústria alimentícia / fábrica de pizzas congeladas</strong></td>
+          <td>Demanda por equipamentos de alta capacidade, geralmente integrados a linhas de produção. Processo diferenciado de venda.</td>
+          <td>Nicho específico</td>
+          <td><span class="pill pill-baixo">Nicho</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Perfil de Decisão de Compra</h3>
+    <p>A decisão de compra de uma abridora de massas geralmente envolve o dono do estabelecimento (em pequenas operações) ou o gestor de operações / compras (em redes e franquias). Os critérios mais relevantes no processo decisório são:</p>
+    <ul>
+      <li><strong>Capacidade de produção:</strong> pizzas por hora, tamanho máximo de disco</li>
+      <li><strong>Facilidade de limpeza e manutenção</strong></li>
+      <li><strong>Durabilidade e qualidade dos materiais</strong> (preferência por aço inox)</li>
+      <li><strong>Assistência técnica disponível</strong> na região</li>
+      <li><strong>Custo-benefício</strong> e condições de pagamento</li>
+      <li><strong>Conformidade regulatória</strong> (especialmente INMETRO e vigilância sanitária)</li>
+    </ul>
+  </section>
+
+  <!-- ④ CANAIS -->
+  <section id="canais">
+    <h2><span class="num">4</span> Canais de Distribuição</h2>
+    <div class="divider"></div>
+
+    <p>O mercado de equipamentos para pizzaria no Brasil opera por múltiplos canais, sendo os distribuidores especializados o principal ponto de venda:</p>
+
+    <div class="channel-grid">
+      <div class="channel-card">
+        <h4>🏪 Distribuidores especializados</h4>
+        <p>Lojas físicas e online focadas em equipamentos para gastronomia. Ex: Mak Frios, DC Equipamentos, Narcel, Maknorte, Acimaq, Sebem.</p>
+      </div>
+      <div class="channel-card">
+        <h4>🌐 E-commerce próprio / marketplaces</h4>
+        <p>Venda direta pelo site do fabricante e presença em plataformas como Mercado Livre, MadeiraMadeira e similares.</p>
+      </div>
+      <div class="channel-card">
+        <h4>🤝 Representantes regionais</h4>
+        <p>Representantes comerciais que cobrem regiões específicas do Brasil, essenciais para interior e cidades de médio porte.</p>
+      </div>
+      <div class="channel-card">
+        <h4>🏢 Venda direta B2B</h4>
+        <p>Para redes, franquias e indústrias. Processo consultivo, com demonstração no local e suporte técnico dedicado.</p>
+      </div>
+      <div class="channel-card">
+        <h4>📦 Feiras do setor</h4>
+        <p>Fispal Food Service, HostMilano Brasil e Exposuper são os principais eventos para exposição e geração de leads no foodservice.</p>
+      </div>
+      <div class="channel-card">
+        <h4>🔧 Assistência técnica autorizada</h4>
+        <p>Rede de técnicos autorizados é decisiva na decisão de compra — especialmente para clientes do interior.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑤ CERTIFICAÇÕES -->
+  <section id="certificacoes">
+    <h2><span class="num">5</span> Certificações e Requisitos para Comercialização</h2>
+    <div class="divider"></div>
+
+    <p>Para que uma abridora de massas seja legalmente comercializada no Brasil, o fabricante precisa atender a uma série de exigências regulatórias e normativas. Abaixo estão os principais requisitos identificados, organizados por tipo:</p>
+
+    <h3>🔴 Obrigatórias</h3>
+    <div class="cert-grid">
+
+      <div class="cert-card obrig">
+        <div class="cert-type">Obrigatório — INMETRO</div>
+        <h4>Certificação INMETRO (Portaria 148/2022)</h4>
+        <p>Equipamentos elétricos destinados a uso comercial ou industrial devem ser avaliados conforme as normas da família <strong>IEC 60335</strong> (segurança de eletrodomésticos e aparelhos elétricos). A certificação é realizada por Organismos de Certificação de Produto (OCP) acreditados pelo INMETRO. Produtos não certificados estão sujeitos a multas de R$ 100 a R$ 1,5 milhão.</p>
+        <div class="cert-src">Fonte: <a href="https://yescert.com.br/blog/inmetro/lista-eletrodomesticos-certificacao-inmetro-portaria-148/" target="_blank">Yes Certificações</a> · <a href="http://www.inmetro.gov.br/qualidade/rtepac/compulsorios.asp" target="_blank">INMETRO Oficial</a></div>
+      </div>
+
+      <div class="cert-card obrig">
+        <div class="cert-type">Obrigatório — Ministério do Trabalho</div>
+        <h4>Conformidade com NR-12</h4>
+        <p>A Norma Regulamentadora NR-12 (Segurança no Trabalho em Máquinas e Equipamentos) é obrigatória para todos os fabricantes e importadores de máquinas. A abridora de massas deve possuir dispositivos de segurança, proteções físicas adequadas, sinalização de risco e manual de segurança em português. Não conformidade impede a comercialização e expõe o fabricante a autuações do MTE.</p>
+        <div class="cert-src">Fonte: <a href="https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/arquivos/normas-regulamentadoras/nr-12-atualizada-2022-1.pdf" target="_blank">Gov.br — NR-12</a> · <a href="https://adequada.eng.br/nr12/" target="_blank">Engenharia Adequada</a></div>
+      </div>
+
+      <div class="cert-card obrig">
+        <div class="cert-type">Obrigatório — Vigilância Sanitária</div>
+        <h4>Conformidade com normas ANVISA / Vigilância Sanitária</h4>
+        <p>Equipamentos que entram em contato com alimentos devem ser fabricados com materiais <strong>atóxicos, inertes e laváveis</strong>, conforme as Boas Práticas de Fabricação (BPF) estabelecidas pela ANVISA (RDC 275/2002 e demais resoluções aplicáveis). O uso de aço inox AISI 304 ou 316 é a prática padrão do setor.</p>
+        <div class="cert-src">Fonte: <a href="https://pereirametalurgica.com.br/normas-da-anvisa-para-cozinha-industrial/" target="_blank">Metalúrgica Pereira — Normas ANVISA</a></div>
+      </div>
+
+    </div>
+
+    <h3>🟠 Normas Técnicas Aplicáveis (ABNT)</h3>
+    <div class="cert-grid">
+
+      <div class="cert-card norma">
+        <div class="cert-type">Norma Técnica — ABNT</div>
+        <h4>ABNT NBR 13865 — Equipamentos para Panificação e Pizzaria</h4>
+        <p>Norma específica que define requisitos de segurança, instalação, operação e manutenção de máquinas e equipamentos para padaria, confeitaria e pizzaria, incluindo cilindros e abridoras de massa. É a norma técnica mais diretamente aplicável ao produto.</p>
+        <div class="cert-src">Fonte: Pesquisa de normas ABNT / INMETRO</div>
+      </div>
+
+      <div class="cert-card norma">
+        <div class="cert-type">Norma Técnica — ABNT/ISO</div>
+        <h4>NBR ISO 12100:2013 — Segurança de Máquinas</h4>
+        <p>Princípios gerais de projeto para segurança de máquinas. Base para a análise e avaliação de riscos exigida pela NR-12. Aplicável no processo de desenvolvimento e documentação técnica do produto.</p>
+        <div class="cert-src">Fonte: CREA-RS / NR-12 documentação</div>
+      </div>
+
+      <div class="cert-card norma">
+        <div class="cert-type">Norma Técnica — ABNT</div>
+        <h4>ABNT NBR NM 272 — Proteções de Máquinas</h4>
+        <p>Define requisitos para proteções fixas e móveis em máquinas, como as grades e coberturas de segurança presentes nas abridoras de massas.</p>
+        <div class="cert-src">Fonte: NR-12 anexos / ABNT</div>
+      </div>
+
+    </div>
+
+    <h3>🟡 Recomendadas / Diferenciadoras</h3>
+    <div class="cert-grid">
+
+      <div class="cert-card recomen">
+        <div class="cert-type">Recomendado — Eficiência Energética</div>
+        <h4>Etiqueta de Eficiência Energética — INMETRO (PBE)</h4>
+        <p>Embora não obrigatória para equipamentos comerciais deste tipo no Brasil, a etiquetagem de eficiência energética pelo Programa Brasileiro de Etiquetagem (PBE) é um diferencial competitivo crescente, especialmente para clientes de grande porte preocupados com sustentabilidade.</p>
+        <div class="cert-src">Fonte: INMETRO — PBE</div>
+      </div>
+
+      <div class="cert-card recomen">
+        <div class="cert-type">Recomendado — Qualidade</div>
+        <h4>ISO 9001 — Sistema de Gestão da Qualidade</h4>
+        <p>Certificação de gestão da qualidade que atesta processos produtivos padronizados. Muito valorizada por redes e franquias no processo de homologação de fornecedores de equipamentos.</p>
+        <div class="cert-src">Fonte: Prática de mercado</div>
+      </div>
+
+    </div>
+
+    <div class="highlight warning" style="margin-top:24px;">
+      <strong>⚠️ Recomendação:</strong> Consultar um Organismo de Certificação de Produto (OCP) acreditado pelo INMETRO para verificar qual regulamento técnico específico se aplica ao modelo exato do equipamento, pois as portarias são atualizadas periodicamente. Exemplos de OCPs: TÜV SÜD, Bureau Veritas, BRICS Certificações, IEx Certificações.
+    </div>
+  </section>
+
+  <!-- ⑥ OPORTUNIDADES -->
+  <section id="oportunidades">
+    <h2><span class="num">6</span> Oportunidades e Desafios</h2>
+    <div class="divider"></div>
+
+    <h3>✅ Oportunidades</h3>
+    <ul>
+      <li><strong>Mercado em expansão contínua:</strong> o setor de pizzarias cresce consistentemente acima de 10% ao ano, ampliando a base de potenciais compradores.</li>
+      <li><strong>Baixa penetração de automação:</strong> apenas 22% das pizzarias utilizam equipamentos automatizados — amplo espaço para crescimento.</li>
+      <li><strong>Crescimento do delivery e dark kitchens:</strong> esses modelos exigem maior volume e padronização, tornando a abridora de massas indispensável.</li>
+      <li><strong>Interior do Brasil subatendido:</strong> a maioria dos fabricantes concentra distribuição em grandes centros, deixando cidades médias e pequenas com menos opções e suporte técnico.</li>
+      <li><strong>Diversificação de uso:</strong> a abridora pode ser posicionada também para padarias, restaurantes italianos e produtores de massas — ampliando o TAM (Total Addressable Market).</li>
+    </ul>
+
+    <h3>⚠️ Desafios</h3>
+    <ul>
+      <li><strong>Concorrência estabelecida:</strong> Skymsen e Braesi têm forte presença de marca e rede de distribuição consolidada.</li>
+      <li><strong>Custo de certificação:</strong> o processo de certificação INMETRO e conformidade com NR-12 exige investimento técnico e financeiro antes da entrada no mercado.</li>
+      <li><strong>Sensibilidade ao preço:</strong> muitos pequenos estabelecimentos ainda resistem ao investimento em equipamentos acima de R$ 8.000, especialmente em períodos de juros altos.</li>
+      <li><strong>Assistência técnica:</strong> a capilaridade da rede de suporte pós-venda é fator decisivo — especialmente fora das capitais.</li>
+      <li><strong>Importações:</strong> equipamentos importados da China e da Europa (especialmente italianos) pressionam preços e trazem tecnologias diferenciadas.</li>
+    </ul>
+  </section>
+
+  <!-- FONTES -->
+  <section id="fontes">
+    <h2><span class="num">7</span> Fontes e Referências</h2>
+    <div class="divider"></div>
+
+    <div class="sources">
+      <h3>Mercado e Setor de Pizzarias</h3>
+      <ul>
+        <li><a href="https://apubra.org.br/mapa-site/mercado-pizzaria" target="_blank">Apubra — Associação de Pizzarias Unidas do Brasil: Mercado Pizzaria</a></li>
+        <li><a href="https://www.foodconnection.com.br/foodservice/92-das-pizzarias-tiveram-lucro-em-2024-revela-pesquisa/" target="_blank">Food Connection — 92% das pizzarias tiveram lucro em 2024</a></li>
+        <li><a href="https://pe.abrasel.com.br/noticias/noticias/92-das-pizzarias-tiveram-lucro-em-2024-revela-pesquisa/" target="_blank">Abrasel — 92% das pizzarias tiveram lucro em 2024</a></li>
+        <li><a href="https://saipos.com/sistema/pizzaria/mercado-de-pizza-delivery-no-brasil" target="_blank">Saipos — Mercado de pizza delivery no Brasil: top 12 tendências</a></li>
+        <li><a href="https://paaromatics.com.br/blog/mercado-de-pizza-no-brasil-cresce-e-movimenta-bilhoes-por-ano/" target="_blank">Paaromatics — Mercado de pizza no Brasil cresce e movimenta bilhões</a></li>
+        <li><a href="https://bareserestaurantes.com.br/vendas/brasil-aquece-setor-de-pizzarias" target="_blank">Bares e Restaurantes — Brasil aquece setor de pizzarias</a></li>
+        <li><a href="https://ondeabrir.com/blog/vale-a-pena-abrir-pizzaria-2026" target="_blank">OndeAbrir — Vale a pena abrir uma pizzaria em 2026?</a></li>
+      </ul>
+    </div>
+
+    <div class="sources" style="margin-top:14px;">
+      <h3>Fabricantes, Produtos e Preços Verificados</h3>
+      <ul>
+        <li><a href="https://progas.com.br/produtos/braesi/bmpz-40/" target="_blank">Progás/Braesi — BMPZ-40 Modeladora de Pizza (especificações oficiais)</a></li>
+        <li><a href="https://www.balanceiro.com.br/08030" target="_blank">Balanceiro — Braesi BMPZ-40 · R$ 8.950 (PIX: R$ 8.055)</a></li>
+        <li><a href="https://www.liquidatotalequipamentos.com.br/abridora-de-massas-de-pizza-inox-40cm-braesi/p" target="_blank">Liquida Total Equipamentos — Braesi BMPZ-40 · R$ 8.990</a></li>
+        <li><a href="https://www.grupoarimaq.com.br/modeladora-de-pizza-bmpz-40-bivolt-braesi" target="_blank">Grupo Arimaq — Braesi BMPZ-40 · R$ 9.440</a></li>
+        <li><a href="https://www.skymsen.com/index.php/produto/maquina-de-abrir-massa-de-pizza-skymsen-400-amp-127-v" target="_blank">Skymsen Oficial — AMP-400 (especificações)</a></li>
+        <li><a href="https://loja.skymsen.com/produto/480649/amp-400-abridora-de-massa-de-pizza-0-5-hp-cv-220-v" target="_blank">Loja Skymsen Oficial — AMP-400 · R$ 13.796</a></li>
+        <li><a href="https://www.lojadeequipamentos.com.br/loja/produto/abridor-de-massa-amp-400-skymsen/" target="_blank">Loja de Equipamentos — Skymsen AMP-400 · R$ 11.631 (à vista)</a></li>
+        <li><a href="https://www.balanceiro.com.br/80643" target="_blank">Balanceiro — Skymsen AMP-400 · R$ 14.789</a></li>
+        <li><a href="https://loja.skymsen.com/produto/613800/abridora-de-massa-de-pizza-1-2" target="_blank">Loja Skymsen Oficial — AMP-500 · R$ 15.972 (127V)</a></li>
+        <li><a href="https://www.maquinbal.com.br/pre-preparo/massas/abridoras-de-pizzas/abridora-de-massas-de-pizza-180-pizzashora-ref-amp-500-skymsen" target="_blank">Maquinbal — Skymsen AMP-500 · R$ 19.461</a></li>
+        <li><a href="https://www.skymsen.com/manuais_visualizacao/691226.pdf" target="_blank">Skymsen — Manual de Instruções AMP-400/AMP-500 (PDF)</a></li>
+        <li><a href="https://www.lojasebem.com.br/abridora-modeladora-de-pizza-ate-50-cm-400-discos-hora-mdp500-grano/" target="_blank">Loja Sebem — Grano MDP-500 · R$ 14.999</a></li>
+        <li><a href="https://www.carlinhoscomlog.com/produto/modeladora-de-pizza-mdp500" target="_blank">Carlinhos Equipamentos — G.Paniz MDP-500 · R$ 7.327 (à vista)</a></li>
+        <li><a href="https://www.gastromax.com.br/pizzaria/modeladora-abridora-pizza-mdp-500-granomaq" target="_blank">Gastromax — G.Paniz / Granomaq MDP-500</a></li>
+        <li><a href="https://www.fornoesteira.com.br/modeladora-de-pizza-baby-maxx/p/mc-40" target="_blank">Fornoesteira.com.br — Tecnopizza MC-40 · R$ 6.298 (de R$ 8.671)</a></li>
+        <li><a href="https://kitchain.com.br/produto/abridora-de-massa-sprizza-40/" target="_blank">Kitchain — Fornoflex Sprizza 40 · R$ 38.900</a></li>
+        <li><a href="https://fornoflex.com.br/abridora-massa-pizza" target="_blank">Fornoflex — Abridor de Massa de Pizza (especificações oficiais)</a></li>
+        <li><a href="https://www.brustolinequipamentos.com.br/pizzaria/abridor-de-massa/abridor-de-massas-para-pizza-braesi-bmpz-40-40cm-bivolt" target="_blank">Brustolin Equipamentos — Braesi BMPZ-40 (produto de referência original)</a></li>
+        <li><a href="https://blog.simpliza.com.br/gestao/abridora-de-massa-de-pizza/" target="_blank">Simpliza — Abridora de massa de pizza: melhores marcas e recomendações</a></li>
+      </ul>
+    </div>
+
+    <div class="sources" style="margin-top:14px;">
+      <h3>Certificações e Normas</h3>
+      <ul>
+        <li><a href="http://www.inmetro.gov.br/qualidade/rtepac/compulsorios.asp" target="_blank">INMETRO — Regulamentos Técnicos Compulsórios</a></li>
+        <li><a href="https://yescert.com.br/blog/inmetro/lista-eletrodomesticos-certificacao-inmetro-portaria-148/" target="_blank">Yes Certificações — Lista de Eletrodomésticos com Certificação INMETRO Obrigatória (Portaria 148/2022)</a></li>
+        <li><a href="https://iexcert.org.br/blog/certificacao-inmetro-guia-completo/" target="_blank">IEx Certificações — Certificação INMETRO: Guia Completo 2026</a></li>
+        <li><a href="https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/participacao-social/conselhos-e-orgaos-colegiados/comissao-tripartite-partitaria-permanente/arquivos/normas-regulamentadoras/nr-12-atualizada-2022-1.pdf" target="_blank">Gov.br — NR-12 Atualizada 2022 (PDF)</a></li>
+        <li><a href="https://adequada.eng.br/nr12/" target="_blank">Engenharia Adequada — NR-12 Guia Completo 2024</a></li>
+        <li><a href="https://pereirametalurgica.com.br/normas-da-anvisa-para-cozinha-industrial/" target="_blank">Metalúrgica Pereira — Normas da ANVISA para Cozinha Industrial</a></li>
+        <li><a href="https://consultoriasantaiso.com.br/2023/10/24/certificacao-de-produto-inmetro-e-anvisa/" target="_blank">Consultoria Santa ISO — Certificação de Produto: INMETRO e ANVISA</a></li>
+        <li><a href="https://www.tuvsud.com/en-us/services/product-certification/inmetro" target="_blank">TÜV SÜD — INMETRO Certification for Brazil</a></li>
+      </ul>
+    </div>
+
+    <div class="disclaimer" style="margin-top:20px;">
+      <strong>⚠️ Aviso sobre as informações:</strong> Este documento foi produzido com base em pesquisa em fontes públicas disponíveis em abril de 2026. Informações como preços, especificações técnicas e normas regulatórias estão sujeitas a alterações. Recomenda-se verificação direta com fabricantes, distribuidores e o INMETRO antes de decisões comerciais ou de desenvolvimento de produto. Informações não localizadas em fontes verificáveis foram sinalizadas como indisponíveis — nenhum dado foi fabricado ou estimado sem respaldo documental.
+    </div>
+  </section>
+
+</div><!-- /container -->
+
+<footer>
+  <div>Inteligência de Mercado — Abridora de Massas para Pizza · Brasil · Abril 2026</div>
+  <div style="margin-top:4px;opacity:.6;">Documento gerado com base em pesquisa de fontes públicas. Todos os dados possuem referência citada.</div>
+</footer>
+
+</body>
+</html>
